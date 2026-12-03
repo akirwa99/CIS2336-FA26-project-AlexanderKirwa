@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ | Cougar Commons</title>
+  <meta name="description" content="Answers to common questions about Cougar Commons: hours, booking, parking and the shuttle, food, accessibility.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="faq">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Cougar Commons, UH Sugar Land Student Center: home">
+        <span class="brand-mark" aria-hidden="true">UH</span>
+        <span class="brand-text"><strong>Cougar Commons</strong><span>UH Sugar Land Student Center</span></span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <!-- The menu is built by script.js (NAV_ITEMS). The <noscript> list is only for browsers without JavaScript. -->
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <noscript>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="index.html">Home</a></li>
+            <li><a class="nav-link" href="spaces.html">Spaces</a></li>
+            <li><a class="nav-link" href="roombooking.html">Book a Room</a></li>
+            <li><a class="nav-link" href="FAQ.html">FAQ</a></li>
+            <li><a class="nav-link" href="reference.html">References</a></li>
+          </ul>
+        </noscript>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-band">
+      <div class="container">
+        <h1>Frequently Asked Questions</h1>
+        <p class="lead">Five answers to the things the front desk gets asked every day.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-label="Questions and answers">
+      <div class="container narrow">
+        <div class="field faq-search">
+          <label for="faq-search">Search the questions <span class="optional">(optional)</span></label>
+          <input id="faq-search" type="search" placeholder="Try “parking” or “food”" autocomplete="off" aria-describedby="faq-count">
+          <p id="faq-count" class="hint" role="status"></p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <h2>
+              <button type="button" class="faq-trigger" id="faq-1" aria-expanded="false" aria-controls="faq-panel-1">
+                <span>What are the Student Center's hours?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8h12"/><path class="v" d="M8 2v12"/></svg></span>
+              </button>
+            </h2>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-1">
+              <div class="faq-panel-inner">
+                <p>Monday–Thursday 7:00 a.m. to 10:00 p.m., Friday 7:00 a.m. to 8:00 p.m., and Saturday 10:00 a.m. to 6:00 p.m. We're closed on Sundays and university holidays.</p>
+                <p>Bookable rooms follow the same hours, and every booking ends by closing time. During finals week the building stays open until midnight Monday through Thursday.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h2>
+              <button type="button" class="faq-trigger" id="faq-2" aria-expanded="false" aria-controls="faq-panel-2">
+                <span>Who can reserve a room, and does it cost anything?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8h12"/><path class="v" d="M8 2v12"/></svg></span>
+              </button>
+            </h2>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-2">
+              <div class="faq-panel-inner">
+                <p>Any enrolled UH student can reserve a room, and it's free. Use the <a href="roombooking.html">Book a Room</a> page with your PSID and UH email.</p>
+                <p>You can book 1 to 3 hours at a time, up to 14 days ahead, and hold one active booking per PSID. If no one arrives within 15 minutes, the room is released for someone else.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h2>
+              <button type="button" class="faq-trigger" id="faq-3" aria-expanded="false" aria-controls="faq-panel-3">
+                <span>Where do I park, and how does the campus shuttle work?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8h12"/><path class="v" d="M8 2v12"/></svg></span>
+              </button>
+            </h2>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-3">
+              <div class="faq-panel-inner">
+                <p>Park in Lot B, directly north of the building. You'll need a valid UH parking permit.</p>
+                <p>Two shuttles run Monday–Friday, every 30 to 45 minutes: Shuttle 1 goes from UH main campus to Sugar Land, and Shuttle 2 goes back. The <a href="index.html#shuttle-title">homepage</a> shows the next departure for each one with an estimated arrival. At rush hour we add extra time and show “Traffic delay likely.”</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h2>
+              <button type="button" class="faq-trigger" id="faq-4" aria-expanded="false" aria-controls="faq-panel-4">
+                <span>What food is available?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8h12"/><path class="v" d="M8 2v12"/></svg></span>
+              </button>
+            </h2>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-4">
+              <div class="faq-panel-inner">
+                <p>The coffee bar on the first floor serves coffee, tea, breakfast tacos, sandwiches and snacks from 7:00 a.m. to 4:00 p.m. on weekdays. Vending machines by the lounge are available whenever the building is open.</p>
+                <p>You're welcome to bring your own food to the lounge and patio. Please keep food out of the Quiet Study Room.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h2>
+              <button type="button" class="faq-trigger" id="faq-5" aria-expanded="false" aria-controls="faq-panel-5">
+                <span>Is the building accessible, and where are the quiet spaces?</span>
+                <span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8h12"/><path class="v" d="M8 2v12"/></svg></span>
+              </button>
+            </h2>
+            <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-5">
+              <div class="faq-panel-inner">
+                <p>Yes. The building has step-free entrances, an elevator, accessible restrooms on every floor, and an adjustable-height table in every bookable room. If you need an accommodation, ask at the welcome desk.</p>
+                <p>For quiet, use the Quiet Study Room (R5) or the Sugar Land Pod (R2). Both are in the quiet zone, and you can <a href="roombooking.html">book them</a>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p id="faq-empty" class="faq-empty" hidden>No questions match those words. Try another word, or ask at the welcome desk.</p>
+
+        <div class="help-box">
+          <div>
+            <h2>Still have a question?</h2>
+            <p>Ask at the welcome desk on the first floor.</p>
+          </div>
+          <a class="btn btn-secondary" href="roombooking.html">Book a Room</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="footer-title">UH Sugar Land Student Center</h2>
+        <p>Cougar Commons<br>14000 University Blvd, Sugar Land, TX 77479</p>
+        <p>Mon–Thu 7a–10p · Fri 7a–8p · Sat 10a–6p</p>
+      </div>
+      <nav aria-label="Quick links">
+        <h2 class="footer-title">Quick Links</h2>
+        <ul>
+          <li><a href="spaces.html">Spaces</a></li>
+          <li><a href="roombooking.html">Book a Room</a></li>
+          <li><a href="FAQ.html">FAQ</a></li>
+          <li><a href="reference.html">References</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">Developer Contact</h2>
+        <p>Alexander Kirwa<br><a href="mailto:akkirwa@cougarnet.uh.edu">akkirwa@cougarnet.uh.edu</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Alexander Kirwa · CIS 2336 class project · Not an official University of Houston website.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Room | Cougar Commons</title>
+  <meta name="description" content="Reserve one of five rooms at Cougar Commons, UH Sugar Land. Free for enrolled students.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="booking">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Cougar Commons, UH Sugar Land Student Center: home">
+        <span class="brand-mark" aria-hidden="true">UH</span>
+        <span class="brand-text"><strong>Cougar Commons</strong><span>UH Sugar Land Student Center</span></span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <!-- The menu is built by script.js (NAV_ITEMS). The <noscript> list is only for browsers without JavaScript. -->
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <noscript>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="index.html">Home</a></li>
+            <li><a class="nav-link" href="spaces.html">Spaces</a></li>
+            <li><a class="nav-link" href="roombooking.html">Book a Room</a></li>
+            <li><a class="nav-link" href="FAQ.html">FAQ</a></li>
+            <li><a class="nav-link" href="reference.html">References</a></li>
+          </ul>
+        </noscript>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-band">
+      <div class="container">
+        <h1>Book a Room</h1>
+        <p class="lead">Reservations are free for enrolled students. Up to 3 hours, up to 14 days ahead.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-label="Booking form">
+      <div class="container booking-layout">
+        <div>
+          <!-- The confirmation or decline from the server appears here -->
+          <div id="result" class="result" tabindex="-1" hidden></div>
+
+          <!-- novalidate: script.js shows its own clear messages. action/method still work if JavaScript is off. -->
+          <form id="booking-form" class="form-card" action="/api/bookings" method="post" novalidate>
+            <div id="error-summary" class="error-summary" tabindex="-1" hidden></div>
+            <p class="form-intro">All fields are required unless marked optional.</p>
+
+            <fieldset>
+              <legend class="form-step">1 · Your information</legend>
+              <div class="form-grid">
+                <div class="field span-4">
+                  <label for="fullName">Full name</label>
+                  <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="60" required aria-describedby="fullName-error">
+                  <p class="error" id="fullName-error"></p>
+                </div>
+                <div class="field span-2">
+                  <label for="psid">PSID</label>
+                  <input id="psid" name="psid" type="text" inputmode="numeric" autocomplete="off" maxlength="7" pattern="[0-9]{7}" required aria-describedby="psid-hint psid-error">
+                  <p class="hint" id="psid-hint">7 digits</p>
+                  <p class="error" id="psid-error"></p>
+                </div>
+                <div class="field span-6">
+                  <label for="email">UH email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@cougarnet.uh.edu" aria-describedby="email-hint email-error">
+                  <p class="hint" id="email-hint">Ends in @uh.edu or @cougarnet.uh.edu</p>
+                  <p class="error" id="email-error"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="form-step">2 · Reservation details</legend>
+              <div class="form-grid">
+                <div class="field span-4">
+                  <label for="roomId">Room</label>
+                  <select id="roomId" name="roomId" required aria-describedby="roomId-error">
+                  <option value="">Choose a room</option>
+                  <option value="r1">Brazos Study Room (R1) · seats 4</option>
+                  <option value="r2">Sugar Land Pod (R2) · seats 2</option>
+                  <option value="r3">Collaboration Lab (R3) · seats 8</option>
+                  <option value="r4">Cougar Conference Room (R4) · seats 12</option>
+                  <option value="r5">Quiet Study Room (R5) · seats 6</option>
+                  </select>
+                  <p class="error" id="roomId-error"></p>
+                </div>
+                <div class="field span-2">
+                  <label for="partySize">Party size</label>
+                  <input id="partySize" name="partySize" type="number" inputmode="numeric" min="1" max="12" step="1" required aria-describedby="partySize-error">
+                  <p class="error" id="partySize-error"></p>
+                </div>
+                <div class="field span-2">
+                  <label for="date">Date</label>
+                  <input id="date" name="date" type="date" required aria-describedby="date-error">
+                  <p class="error" id="date-error"></p>
+                </div>
+                <div class="field span-2">
+                  <label for="startTime">Start time</label>
+                  <select id="startTime" name="startTime" required aria-describedby="startTime-error">
+                  <option value="">Choose a time</option>
+                  <option value="07:00">7:00 a.m.</option>
+                  <option value="08:00">8:00 a.m.</option>
+                  <option value="09:00">9:00 a.m.</option>
+                  <option value="10:00">10:00 a.m.</option>
+                  <option value="11:00">11:00 a.m.</option>
+                  <option value="12:00">12:00 p.m.</option>
+                  <option value="13:00">1:00 p.m.</option>
+                  <option value="14:00">2:00 p.m.</option>
+                  <option value="15:00">3:00 p.m.</option>
+                  <option value="16:00">4:00 p.m.</option>
+                  <option value="17:00">5:00 p.m.</option>
+                  <option value="18:00">6:00 p.m.</option>
+                  <option value="19:00">7:00 p.m.</option>
+                  <option value="20:00">8:00 p.m.</option>
+                  <option value="21:00">9:00 p.m.</option>
+                  </select>
+                  <p class="error" id="startTime-error"></p>
+                </div>
+                <div class="field span-2">
+                  <label for="duration">Duration</label>
+                  <select id="duration" name="duration" required aria-describedby="duration-error">
+                  <option value="">Choose</option>
+                  <option value="1">1 hour</option>
+                  <option value="2">2 hours</option>
+                  <option value="3">3 hours</option>
+                  </select>
+                  <p class="error" id="duration-error"></p>
+                </div>
+                <p id="inline-status" class="slot-status inline-status" aria-hidden="true"></p>
+                <div class="field span-6">
+                  <label for="purpose">Purpose</label>
+                  <select id="purpose" name="purpose" required aria-describedby="purpose-error">
+                  <option value="">Choose one</option>
+                  <option>Group study</option>
+                  <option>Individual study</option>
+                  <option>Project meeting</option>
+                  <option>Student organization meeting</option>
+                  <option>Online interview or exam</option>
+                  <option>Other</option>
+                  </select>
+                  <p class="error" id="purpose-error"></p>
+                </div>
+                <div class="field span-6">
+                  <label for="notes">Notes <span class="optional">(optional)</span></label>
+                  <textarea id="notes" name="notes" maxlength="200" placeholder="Anything the front desk should know?" aria-describedby="notes-count notes-error"></textarea>
+                  <p class="char-count" id="notes-count">0 / 200</p>
+                  <p class="error" id="notes-error"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="check-row">
+              <input type="checkbox" id="agree" name="agree" value="yes" required aria-describedby="agree-error">
+              <label for="agree">I have read the room rules and understand a booking is released if no one arrives within 15 minutes.</label>
+              <p class="error" id="agree-error"></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submit-btn" class="btn btn-primary">Check &amp; Reserve</button>
+              <p class="hint">Checks every field before sending</p>
+            </div>
+          </form>
+        </div>
+
+        <aside class="booking-side" aria-label="Live availability and room rules">
+          <section class="panel" aria-labelledby="avail-title">
+            <h2 id="avail-title" class="panel-title">Live availability</h2>
+            <img id="room-photo" class="room-photo" alt="" width="800" height="450" hidden>
+            <p id="room-title" class="room-title">Pick a room</p>
+            <p id="room-meta" class="room-meta">Then pick a date to see which hours are free.</p>
+            <div id="slot-grid" class="slot-grid" role="group" aria-label="Start times for the chosen room and day"></div>
+            <ul class="legend" aria-hidden="true">
+              <li><i class="l-free"></i>Available</li>
+              <li><i class="l-booked"></i>Already booked</li>
+              <li><i class="l-picked"></i>Your pick</li>
+            </ul>
+            <p id="slot-status" class="slot-status" role="status">Pick a room and a date to see free times.</p>
+          </section>
+          <section class="panel rules" aria-labelledby="rules-title">
+            <h2 id="rules-title" class="panel-title">Room rules</h2>
+            <ul>
+              <li>Free for enrolled UH students</li>
+              <li>1 to 3 hours per reservation</li>
+              <li>Book up to 14 days in advance</li>
+              <li>One active booking per PSID</li>
+              <li>Every booking ends by closing time</li>
+              <li>Released if no one arrives within 15 minutes</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="footer-title">UH Sugar Land Student Center</h2>
+        <p>Cougar Commons<br>14000 University Blvd, Sugar Land, TX 77479</p>
+        <p>Mon–Thu 7a–10p · Fri 7a–8p · Sat 10a–6p</p>
+      </div>
+      <nav aria-label="Quick links">
+        <h2 class="footer-title">Quick Links</h2>
+        <ul>
+          <li><a href="spaces.html">Spaces</a></li>
+          <li><a href="roombooking.html">Book a Room</a></li>
+          <li><a href="FAQ.html">FAQ</a></li>
+          <li><a href="reference.html">References</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">Developer Contact</h2>
+        <p>Alexander Kirwa<br><a href="mailto:akkirwa@cougarnet.uh.edu">akkirwa@cougarnet.uh.edu</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Alexander Kirwa · CIS 2336 class project · Not an official University of Houston website.</p>
+    </div>
+  </footer>
+</body>
+</html>

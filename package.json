@@ -1,0 +1,14 @@
+{
+  "name": "cougar-commons-uh-sugar-land",
+  "version": "1.0.0",
+  "description": "Cougar Commons, the UH Sugar Land Student Center website (CIS 2336 project): HTML, CSS, JavaScript, Node.js + Express",
+  "main": "backend/app.js",
+  "scripts": {
+    "start": "node backend/app.js"
+  },
+  "author": "Alexander Kirwa <akkirwa@cougarnet.uh.edu>",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

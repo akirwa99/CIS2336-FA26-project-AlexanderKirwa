@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>References &amp; AI Prompts | Cougar Commons</title>
+  <meta name="description" content="Sources, media credits and every AI prompt used to build this project.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="reference">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Cougar Commons, UH Sugar Land Student Center: home">
+        <span class="brand-mark" aria-hidden="true">UH</span>
+        <span class="brand-text"><strong>Cougar Commons</strong><span>UH Sugar Land Student Center</span></span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <!-- The menu is built by script.js (NAV_ITEMS). The <noscript> list is only for browsers without JavaScript. -->
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <noscript>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="index.html">Home</a></li>
+            <li><a class="nav-link" href="spaces.html">Spaces</a></li>
+            <li><a class="nav-link" href="roombooking.html">Book a Room</a></li>
+            <li><a class="nav-link" href="FAQ.html">FAQ</a></li>
+            <li><a class="nav-link" href="reference.html">References</a></li>
+          </ul>
+        </noscript>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-band">
+      <div class="container">
+        <h1>References &amp; AI Prompts</h1>
+        <p class="lead">Every external asset used on this site, and every prompt I gave an AI tool, shown word for word.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight" aria-label="References">
+      <div class="container">
+        <div class="tabs" role="tablist" aria-label="Reference sections">
+          <button type="button" class="tab" role="tab" id="tab-prompts" aria-controls="panel-prompts" aria-selected="true">AI Prompts Used</button>
+          <button type="button" class="tab" role="tab" id="tab-media" aria-controls="panel-media" aria-selected="false" tabindex="-1">Media Credits</button>
+          <button type="button" class="tab" role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="false" tabindex="-1">Other Sources</button>
+        </div>
+
+        <section id="panel-prompts" class="tab-panel" role="tabpanel" aria-labelledby="tab-prompts" tabindex="0">
+          <h2>AI prompts used</h2>
+          <p class="lead">I used Claude (an AI assistant by Anthropic). Each prompt is listed with its date, exactly as I typed it, and what I used the answer for.</p>
+          <div class="prompt-list">
+            <!-- TODO (Alexander): replace this card with one card per Phase 1 prompt, copied word for word from the saved planning chat. -->
+            <article class="prompt todo">
+              <div class="prompt-head">
+                <div>
+                  <p class="prompt-meta">September 2026 · Claude</p>
+                  <h3>Phase 1: Planning &amp; Design</h3>
+                </div>
+              </div>
+              <p class="prompt-label">Prompts (word for word)</p>
+              <pre>[Add the prompts saved from my Phase 1 planning chat here, word for word.]</pre>
+              <p class="prompt-label">How I used it</p>
+              <p class="used">Claude walked me through each part of the assignment, asked me questions, and helped turn my answers into the written text and page sketches, which I reviewed and revised.</p>
+            </article>
+            <article class="prompt">
+              <div class="prompt-head">
+                <div>
+                  <p class="prompt-meta">2026-12-02 · Claude Code</p>
+                  <h3>Build the website from the project description</h3>
+                </div>
+                <button type="button" class="btn btn-secondary btn-small" data-copy="prompt-1">Copy prompt</button>
+              </div>
+              <p class="prompt-label">Prompt (word for word)</p>
+              <pre id="prompt-1">Description
+Imagine that the University of Houston (UH) is planning to open a new student center on the UH Sugar Land campus. You are asked to implement a website for the new student center. This UH Sugar Land Student Center website project is designed to give students practical experience in web application development using HTML, CSS, JavaScript, and Node.js. This project focuses on creating a functional, user-friendly website incorporating basic web technologies and server-side scripting.
+This is an individual project. You have to design the project and work on it by yourself. You are the only driver of your own project. Your challenge is to come up with original designs that capture the essence of the new student center. Remember, no copying from others – make it your own!
+The project will be done in phases and each phase has deliverables.
+The website must cover all aspects of the course (HTML, CSS, JavaScript, and Node.js). The detailed objectives of the project are:
+
+* Develop a basic understanding of web application architecture.
+* Utilize HTML and CSS to structure and style a web page.
+* Implement client-side scripting with JavaScript for dynamic content.
+* Use Node.js to create server-side functionality and handle HTTP requests.
+
+Project Specifications &amp; Requirements
+
+1. Front-End
+   1. Design and implement a homepage with a navigation menu. Implement a dynamic menu display using JavaScript. Add a section titled "Developer Contact" that displays your name and your UH email address.
+   2. Design and implement a FAQ page (5 FAQ items) that open up via collapsible.
+   3. Develop a simple room booking form page (5 rooms) with validation checks for each room's availability (will be handled by the backend later). The form should follow best practices for validating form fields.
+   4. Design and implement a reference page. For this web app development project, AI tools may be used only if you display your AI prompts on this reference webpage. Your prompts help demonstrate your reasoning and development process. Copying and pasting AI-generated code without providing your prompts may be treated as improper use.
+   5. The website should integrate multimedia elements like images or videos (hosted remotely and embedded—you don't have to create the video). It should also follow best practices for User Interface design.
+2. Back-End
+   1. Set up a basic backend service using Node.js and Express.
+   2. Handle GET and POST requests processing the room booking form data (e.g., room's availability validation, return a confirmation or decline after form submission). Booked room information is stored in a JavaScript object on the backend - not permanent.</pre>
+              <p class="prompt-label">How I used it</p>
+              <p class="used">Claude wrote the first full version of the site from the course description: the pages, the CSS, the JavaScript menu, FAQ and form checks, and the Node.js + Express server.</p>
+            </article>
+            <article class="prompt">
+              <div class="prompt-head">
+                <div>
+                  <p class="prompt-meta">2026-12-02 · Claude Code</p>
+                  <h3>Use the course starter template</h3>
+                </div>
+                
+              </div>
+              <p class="prompt-label">Attached</p>
+              <p class="used">CIS2336-FA26-project-FirstNameLastName.zip (the course starter template)</p>
+              <p class="prompt-label">Prompt (word for word)</p>
+              <pre id="prompt-2">(No text. I only attached the file.)</pre>
+              <p class="prompt-label">How I used it</p>
+              <p class="used">Matched the folder layout the course asks for: frontend/ with index.html, FAQ.html, roombooking.html, reference.html and script.js, and backend/app.js running on port 8080.</p>
+            </article>
+            <article class="prompt">
+              <div class="prompt-head">
+                <div>
+                  <p class="prompt-meta">2026-12-02 · Claude Code</p>
+                  <h3>README guide</h3>
+                </div>
+                <button type="button" class="btn btn-secondary btn-small" data-copy="prompt-3">Copy prompt</button>
+              </div>
+              <p class="prompt-label">Prompt (word for word)</p>
+              <pre id="prompt-3">https://www.freecodecamp.org/news/how-to-write-a-good-readme-file  - use this awell</pre>
+              <p class="prompt-label">How I used it</p>
+              <p class="used">Organized README.md (the Developer Readme) around the sections that article recommends.</p>
+            </article>
+            <article class="prompt">
+              <div class="prompt-head">
+                <div>
+                  <p class="prompt-meta">2026-12-02 · Claude Code</p>
+                  <h3>Follow my Phase 1 plan</h3>
+                </div>
+                <button type="button" class="btn btn-secondary btn-small" data-copy="prompt-4">Copy prompt</button>
+              </div>
+              <p class="prompt-label">Attached</p>
+              <p class="used">AlexanderKirwa - Phase 1 Plan and Design.pdf (my Phase 1 Planning &amp; Design document)</p>
+              <p class="prompt-label">Prompt (word for word)</p>
+              <pre id="prompt-4">use this as a benchmarl</pre>
+              <p class="prompt-label">How I used it</p>
+              <p class="used">Rebuilt the site to match my Phase 1 plan: the Cougar Commons name, my colors and fonts, the five pages in my sitemap, my five rooms and booking rules, the FAQ questions, and the two-shuttle panel with rush-hour estimates.</p>
+            </article>
+          </div>
+          <div class="honesty">
+            <h3>Honesty statement</h3>
+            <p>Every AI prompt I used for this project is listed on this page, word for word, with the date and what I used it for.</p>
+          </div>
+        </section>
+
+        <section id="panel-media" class="tab-panel" role="tabpanel" aria-labelledby="tab-media" tabindex="0">
+          <h2>Image and video credits</h2>
+          <p class="lead">All photos and the video are hosted remotely and embedded. Nothing is stored in this project.</p>
+          <ul class="ref-list">
+              <li><a href="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=70" target="_blank" rel="noopener">Homepage banner: students on campus</a><small>Unsplash · Unsplash License · stock photo, not a photo of UH Sugar Land</small></li>
+              <li><a href="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70" target="_blank" rel="noopener">Homepage card: Study &amp; Meeting Rooms</a><small>Unsplash · Unsplash License · stock photo, not a photo of UH Sugar Land</small></li>
+              <li><a href="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=70" target="_blank" rel="noopener">Homepage card: Lounge &amp; Dining</a><small>Unsplash · Unsplash License · stock photo, not a photo of UH Sugar Land</small></li>
+              <li><a href="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=70" target="_blank" rel="noopener">Homepage card: Tech &amp; Equipment</a><small>Unsplash · Unsplash License · stock photo, not a photo of UH Sugar Land</small></li>
+              <li><a href="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=70" target="_blank" rel="noopener">Video poster: campus building</a><small>Unsplash · Unsplash License · stock photo, not a photo of UH Sugar Land</small></li>
+              <li><a href="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=70" target="_blank" rel="noopener">Room photo: Brazos Study Room (R1)</a><small>Unsplash · Unsplash License · stock photo, not a photo of UH Sugar Land</small></li>
+              <li><a href="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=70" target="_blank" rel="noopener">Room photo: Sugar Land Pod (R2)</a><small>Unsplash · Unsplash License · stock photo, not a photo of UH Sugar Land</small></li>
+              <li><a href="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=70" target="_blank" rel="noopener">Room photo: Collaboration Lab (R3)</a><small>Unsplash · Unsplash License · stock photo, not a photo of UH Sugar Land</small></li>
+              <li><a href="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?auto=format&fit=crop&w=800&q=70" target="_blank" rel="noopener">Room photo: Cougar Conference Room (R4)</a><small>Unsplash · Unsplash License · stock photo, not a photo of UH Sugar Land</small></li>
+              <li><a href="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=70" target="_blank" rel="noopener">Room photo: Quiet Study Room (R5)</a><small>Unsplash · Unsplash License · stock photo, not a photo of UH Sugar Land</small></li>
+              <li><a href="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" target="_blank" rel="noopener">Homepage video: “Flower”</a><small>MDN Web Docs sample video · CC0 (public domain)</small></li>
+              <li><a href="https://fonts.google.com/specimen/Poppins" target="_blank" rel="noopener">Poppins</a> and <a href="https://fonts.google.com/specimen/Inter" target="_blank" rel="noopener">Inter</a> fonts<small>Google Fonts · SIL Open Font License</small></li>
+          </ul>
+        </section>
+
+        <section id="panel-sources" class="tab-panel" role="tabpanel" aria-labelledby="tab-sources" tabindex="0">
+          <h2>Other sources</h2>
+          <ul class="ref-list">
+            <li>CIS 2336 Web Application Development: project description and course materials<small>University of Houston · Canvas</small></li>
+            <li><a href="https://expressjs.com/en/4x/api.html" target="_blank" rel="noopener">Express 4.x API reference</a><small>Routing, express.static, express.json, request and response objects</small></li>
+            <li><a href="https://nodejs.org/docs/latest/api/" target="_blank" rel="noopener">Node.js documentation</a><small>Running the server, the path module</small></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation" target="_blank" rel="noopener">MDN: Client-side form validation</a><small>Required fields, patterns and custom error messages</small></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API" target="_blank" rel="noopener">MDN: Fetch API</a><small>Sending GET and POST requests from the browser</small></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video" target="_blank" rel="noopener">MDN: The video element</a><small>Embedding a remotely hosted video</small></li>
+            <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/accordion/" target="_blank" rel="noopener">W3C ARIA Authoring Practices: Accordion</a><small>Accessible collapsible FAQ</small></li>
+            <li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/tabs/" target="_blank" rel="noopener">W3C ARIA Authoring Practices: Tabs</a><small>The tabs on this page</small></li>
+            <li><a href="https://www.w3.org/WAI/tutorials/forms/" target="_blank" rel="noopener">W3C Web Accessibility Initiative: Forms tutorial</a><small>Labels, instructions and error messages</small></li>
+            <li><a href="https://www.freecodecamp.org/news/how-to-write-a-good-readme-file" target="_blank" rel="noopener">freeCodeCamp: How to Write a Good README File</a><small>Structure of the Developer Readme</small></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="footer-title">UH Sugar Land Student Center</h2>
+        <p>Cougar Commons<br>14000 University Blvd, Sugar Land, TX 77479</p>
+        <p>Mon–Thu 7a–10p · Fri 7a–8p · Sat 10a–6p</p>
+      </div>
+      <nav aria-label="Quick links">
+        <h2 class="footer-title">Quick Links</h2>
+        <ul>
+          <li><a href="spaces.html">Spaces</a></li>
+          <li><a href="roombooking.html">Book a Room</a></li>
+          <li><a href="FAQ.html">FAQ</a></li>
+          <li><a href="reference.html">References</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">Developer Contact</h2>
+        <p>Alexander Kirwa<br><a href="mailto:akkirwa@cougarnet.uh.edu">akkirwa@cougarnet.uh.edu</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Alexander Kirwa · CIS 2336 class project · Not an official University of Houston website.</p>
+    </div>
+  </footer>
+</body>
+</html>

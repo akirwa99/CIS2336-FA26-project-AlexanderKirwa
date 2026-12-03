@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cougar Commons | UH Sugar Land Student Center</title>
+  <meta name="description" content="Cougar Commons, the new student center at UH Sugar Land: hours, study rooms, campus shuttle times and more.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Cougar Commons, UH Sugar Land Student Center: home">
+        <span class="brand-mark" aria-hidden="true">UH</span>
+        <span class="brand-text"><strong>Cougar Commons</strong><span>UH Sugar Land Student Center</span></span>
+      </a>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <!-- The menu is built by script.js (NAV_ITEMS). The <noscript> list is only for browsers without JavaScript. -->
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <noscript>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="index.html">Home</a></li>
+            <li><a class="nav-link" href="spaces.html">Spaces</a></li>
+            <li><a class="nav-link" href="roombooking.html">Book a Room</a></li>
+            <li><a class="nav-link" href="FAQ.html">FAQ</a></li>
+            <li><a class="nav-link" href="reference.html">References</a></li>
+          </ul>
+        </noscript>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Welcome banner -->
+    <section class="banner" aria-labelledby="welcome-title">
+      <img class="banner-photo" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=70" alt="Students sitting together and talking outdoors on a college campus" width="1600" height="1067">
+      <div class="container">
+        <div class="banner-card">
+          <p id="status-pill" class="status-pill" role="status"><span class="status-dot" aria-hidden="true"></span><span id="status-text">Mon–Thu 7 a.m.–10 p.m.</span></p>
+          <h1 id="welcome-title">Your space between classes.</h1>
+          <p class="lead">Study rooms, food, quiet corners and a place to meet your team, all in the new student center at UH Sugar Land.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="roombooking.html">Book a Room</a>
+            <a class="btn btn-secondary" href="spaces.html">Explore Spaces</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick facts + what's inside -->
+    <section class="section" aria-labelledby="inside-title">
+      <div class="container">
+        <ul class="facts" aria-label="Quick facts">
+          <li class="fact"><strong>Open 7 a.m.–10 p.m.</strong><span>Monday–Thursday · other days below</span></li>
+          <li class="fact"><strong>5 bookable rooms</strong><span>Free for enrolled students</span></li>
+          <li class="fact"><strong>2 campus shuttles</strong><span>Main ⇄ Sugar Land, every 30–45 min</span></li>
+        </ul>
+
+        <div class="section-head">
+          <h2 id="inside-title">What's inside</h2>
+          <p class="muted">The three things most students come here for.</p>
+        </div>
+        <div class="card-grid card-grid-3">
+          <a class="card" href="spaces.html#rooms">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70" alt="Students meeting around a table with laptops" width="800" height="500" loading="lazy">
+            <div class="card-body">
+              <h3>Study &amp; Meeting Rooms</h3>
+              <p>Five rooms you can reserve, for 2 to 12 people.</p>
+              <span class="card-more">See the rooms →</span>
+            </div>
+          </a>
+          <a class="card" href="spaces.html#amenities">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=70" alt="Bright café with seating and large windows" width="800" height="500" loading="lazy">
+            <div class="card-body">
+              <h3>Lounge &amp; Dining</h3>
+              <p>A coffee bar, booths and a shaded outdoor patio.</p>
+              <span class="card-more">See the lounge →</span>
+            </div>
+          </a>
+          <a class="card" href="spaces.html#amenities">
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=70" alt="Laptop open on a desk" width="800" height="500" loading="lazy">
+            <div class="card-body">
+              <h3>Tech &amp; Equipment</h3>
+              <p>Printing, laptop loans and charging at every table.</p>
+              <span class="card-more">See what's available →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hours, location & next shuttle -->
+    <section class="section band" aria-labelledby="visit-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="visit-title">Hours, location &amp; next shuttle</h2>
+          <p class="muted">Is it open? When's the next shuttle? Check here before you head over.</p>
+        </div>
+        <div class="split">
+          <div class="panel">
+            <h3>Building hours</h3>
+            <table class="hours-table">
+              <caption class="visually-hidden">Cougar Commons opening hours</caption>
+              <tbody id="hours-body">
+                <tr><th scope="row">Monday – Thursday</th><td>7:00 a.m. – 10:00 p.m.</td></tr>
+                <tr><th scope="row">Friday</th><td>7:00 a.m. – 8:00 p.m.</td></tr>
+                <tr><th scope="row">Saturday</th><td>10:00 a.m. – 6:00 p.m.</td></tr>
+                <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+              </tbody>
+            </table>
+            <p class="small muted">Open until midnight Monday–Thursday during finals week. Closed on university holidays.</p>
+            <div class="visit-info">
+              <h3>Location</h3>
+              <address>Cougar Commons, UH Sugar Land<br>14000 University Blvd, Sugar Land, TX 77479</address>
+              <p class="small muted">Parking: Lot B, directly north of the building.</p>
+            </div>
+          </div>
+
+          <div class="shuttle-panel" role="region" aria-labelledby="shuttle-title">
+            <div class="shuttle-top">
+              <h3 id="shuttle-title">Next shuttle</h3>
+              <p class="small muted">UH Main Campus ⇄ UH Sugar Land · Mon–Fri</p>
+            </div>
+            <p id="demo-note" class="demo-note" hidden></p>
+            <div id="shuttle-cards" class="shuttle-cards">
+              <p class="muted">Turn on JavaScript to see the next shuttle times.</p>
+            </div>
+            <p id="shuttle-last" class="shuttle-footer"></p>
+            <details class="schedule">
+              <summary>View full schedule</summary>
+              <div id="schedule-tables" class="schedule-grid"></div>
+              <p class="small muted">Times come from the shuttle schedule, not live GPS. When a trip runs into rush hour (Shuttle 1: 3:30–6:30 p.m. · Shuttle 2: 6:30–9:00 a.m.), we add 20 minutes to the estimated arrival.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video + Developer Contact -->
+    <section class="section" aria-labelledby="tour-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="tour-title">Take a look around</h2>
+        </div>
+        <div class="tour-grid">
+          <figure class="video-figure">
+            <div class="video-wrap">
+              <video controls preload="metadata" playsinline poster="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=70">
+                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" type="video/webm">
+                <p>Your browser can't play this video. <a href="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">Open the video file</a>.</p>
+              </video>
+            </div>
+            <figcaption>Video embedded from a remote server: “Flower” (CC0), hosted by MDN Web Docs.</figcaption>
+          </figure>
+
+          <section id="developer-contact" class="dev-card" aria-labelledby="dev-title">
+            <h2 id="dev-title">Developer Contact</h2>
+            <p class="dev-name">Alexander Kirwa</p>
+            <p>CIS 2336 Web Application Development<br>University of Houston · Fall 2026</p>
+            <p><a href="mailto:akkirwa@cougarnet.uh.edu">akkirwa@cougarnet.uh.edu</a></p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2 class="footer-title">UH Sugar Land Student Center</h2>
+        <p>Cougar Commons<br>14000 University Blvd, Sugar Land, TX 77479</p>
+        <p>Mon–Thu 7a–10p · Fri 7a–8p · Sat 10a–6p</p>
+      </div>
+      <nav aria-label="Quick links">
+        <h2 class="footer-title">Quick Links</h2>
+        <ul>
+          <li><a href="spaces.html">Spaces</a></li>
+          <li><a href="roombooking.html">Book a Room</a></li>
+          <li><a href="FAQ.html">FAQ</a></li>
+          <li><a href="reference.html">References</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">Developer Contact</h2>
+        <p>Alexander Kirwa<br><a href="mailto:akkirwa@cougarnet.uh.edu">akkirwa@cougarnet.uh.edu</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Alexander Kirwa · CIS 2336 class project · Not an official University of Houston website.</p>
+    </div>
+  </footer>
+</body>
+</html>
