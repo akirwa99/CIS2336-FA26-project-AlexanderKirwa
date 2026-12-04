@@ -219,9 +219,7 @@ function renderHours(now) {
     body.innerHTML = HOURS_TABLE.map((row) => {
       const hours = HOURS[row.days[0]];
       const isToday = row.days.includes(now.getDay());
-      const badge = isToday
-        ? `<span class="pill ${status.open ? "pill-green" : "pill-slate"}">${status.open ? "Open now" : "Closed now"}</span>`
-        : "";
+      const badge = ""; // open/closed is already shown at the top of the page
       return `<tr${isToday ? ' class="is-today"' : ""}>
         <th scope="row">${row.label}${isToday ? '<span class="visually-hidden"> (today)</span>' : ""}${badge}</th>
         <td>${hours ? `${hourLabel(hours.open)} – ${hourLabel(hours.close)}` : "Closed"}</td>
@@ -271,8 +269,8 @@ function shuttleCard(route, now) {
   if (!next) return "";
   const laterSameDay = later.filter((t) => startOfDay(t.departure).getTime() === startOfDay(next.departure).getTime());
   const status = next.delayed
-    ? '<span class="pill pill-amber">Traffic delay likely</span>'
-    : '<span class="pill pill-green">On time</span>';
+    ? '<span class="trip-status is-delayed">Traffic delay likely</span>'
+    : '<span class="trip-status is-ok">On time</span>';
 
   return `
     <article class="shuttle-card">

@@ -476,3 +476,110 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); color: va
   transition: opacity .25s, transform .25s; pointer-events: none;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* =============================================================
+   17. Clean pass (Dec 2026 design audit)
+   Quieter, Apple-style finish: neutral greys instead of beige,
+   no outlines or pills for things that are just text, one accent
+   color (UH red) for actions, and tighter, larger typography.
+   Everything above still works; these rules only refine it.
+   ============================================================= */
+:root {
+  --ink: #1D1D1F;
+  --slate: #6E6E73;
+  --sand: #F5F5F7;          /* section bands: Apple's light grey */
+  --cream: #FFFFFF;         /* page background */
+  --line: #D2D2D7;
+  --line-soft: #E8E8ED;
+  --font-head: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, .06);
+}
+body { -webkit-font-smoothing: antialiased; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.4rem, 5.5vw, 3.5rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.08; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; letter-spacing: -.02em; }
+h3, h4 { font-weight: 600; }
+.lead { font-size: 1.15rem; }
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Times read as normal text, with even-width digits */
+.hours-table td, .schedule-table td, .shuttle-depart strong, .time-value, .char-count, .slot { font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+.time-label, .schedule-table th, .field > label, .label, .prompt-label { text-transform: none; letter-spacing: 0; font-size: .82rem; font-weight: 600; color: var(--slate); }
+.field > label { color: var(--ink); font-size: .9rem; }
+
+/* Header: frosted bar, active page is just darker text (no outline pill) */
+.site-header { background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom-color: rgba(0, 0, 0, .08); }
+.header-inner { min-height: 56px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 8px; font-size: .82rem; }
+.brand-text strong { font-size: .98rem; }
+.nav-link { border: 0; color: var(--slate); font-size: .88rem; font-weight: 400; padding: .4rem .8rem; }
+.nav-link:hover { background: none; color: var(--ink); text-decoration: none; }
+.nav-link[aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+/* Buttons: solid red or plain red text link, never red outlines */
+.btn { border: 0; font-family: var(--font-body); font-weight: 500; }
+.btn-secondary { background: none; color: var(--cougar-red); padding-inline: .6rem; }
+.btn-secondary::after { content: " ›"; }
+.btn-secondary:hover { background: none; text-decoration: underline; }
+.btn-small.btn-secondary::after { content: none; }
+
+/* Status line on the home banner: plain text with a dot */
+.status-pill { background: none; border: 0; padding: 0; color: var(--slate); font-weight: 500; }
+.status-pill.is-open { background: none; color: var(--confirm-green); }
+.banner-card { border-radius: 24px; box-shadow: none; background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+
+/* Cards and panels: no borders, soft grey on white, white on grey */
+.card, .panel, .amenity, .faq-item, .ref-list li, .prompt, .form-card { border: 0; }
+.card, .amenity, .ref-list li { background: var(--sand); }
+.band .card, .band .amenity, .band .panel { background: #fff; }
+.fact { background: var(--sand); }
+.card-more::after, .card-more { text-decoration: none; }
+.shuttle-panel, .dev-card { border: 0; background: #fff; }
+.section:not(.band) .shuttle-panel, .section:not(.band) .dev-card, .section:not(.band) .panel { background: var(--sand); }
+.shuttle-card { background: var(--sand); border: 0; }
+.time-block { border: 0; }
+.dev-card h2 { color: var(--slate); text-transform: none; letter-spacing: 0; font-size: .95rem; font-weight: 600; }
+.trip-status { font-size: .85rem; font-weight: 600; }
+.trip-status.is-ok { color: var(--confirm-green); }
+.trip-status.is-delayed { color: var(--delay-amber); }
+.room-code { color: var(--slate); font-weight: 500; }
+.hours-table tr.is-today th, .hours-table tr.is-today td { color: var(--cougar-red); font-weight: 600; }
+
+/* Filters and tabs: one quiet segmented control instead of a row of red pills */
+.chip-row, .tabs { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 10px; background: var(--sand); }
+.chip, .tab { min-height: 34px; border: 0; border-radius: 8px; background: none; color: var(--ink); font-weight: 500; font-size: .88rem; padding: .35rem .9rem; }
+.chip:hover, .tab:hover { background: rgba(0, 0, 0, .04); }
+.chip[aria-pressed="true"], .tab[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+
+/* Booking form */
+.form-card { background: var(--sand); }
+.form-card fieldset + fieldset { border-top: 1px solid var(--line); }
+.form-step { color: var(--ink); font-weight: 600; font-size: 1.1rem; }
+.field input:not([type="checkbox"]), .field select, .field textarea { border: 1px solid var(--line); border-radius: 10px; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: #0071E3; box-shadow: 0 0 0 4px rgba(0, 113, 227, .15); }
+.check-row { background: #fff; border: 0; }
+.rules { background: var(--sand); }
+.slot { border-width: 1px; }
+
+/* FAQ, references */
+.faq-item { background: var(--sand); }
+.faq-item.is-open { border: 0; }
+.faq-item.is-open .faq-trigger { color: var(--ink); }
+.faq-trigger { font-family: var(--font-body); }
+.faq-trigger:hover { background: rgba(0, 0, 0, .03); }
+.prompt { background: var(--sand); border-left: 0; }
+.prompt-meta { color: var(--slate); font-weight: 500; }
+.prompt pre { background: #fff; border: 0; }
+.prompt.todo { border: 2px dashed var(--delay-amber); }
+
+/* Footer: light and small, like most product sites */
+.site-footer { background: var(--sand); color: var(--slate); border-top: 1px solid var(--line-soft); }
+.footer-title { color: var(--ink); font-family: var(--font-body); font-size: .85rem; }
+.site-footer p, .site-footer ul { font-size: .82rem; }
+.site-footer a { color: var(--slate); }
+.site-footer a:hover { color: var(--ink); }
+.footer-bottom { border-top-color: var(--line); }
+.footer-bottom p { color: #86868B; font-size: .78rem; }
+.shuttle-later, .shuttle-footer .mono, .shuttle-footer code, .shuttle-later .mono, .shuttle-later code { font-family: var(--font-body); font-variant-numeric: tabular-nums; }
